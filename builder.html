@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>3D Tort Yasash — CakeCraft 3D</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/builder.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body class="builder-page">
+
+<!-- Navbar -->
+<nav class="navbar scrolled">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🎂</div>
+      <span>Cake<strong>Craft</strong><em>3D</em></span>
+    </a>
+    <div class="builder-progress" id="builderProgress">
+      <div class="bp-step active" data-step="1"><span>1</span> Qavat</div>
+      <div class="bp-line"></div>
+      <div class="bp-step" data-step="2"><span>2</span> Rang</div>
+      <div class="bp-line"></div>
+      <div class="bp-step" data-step="3"><span>3</span> Bezak</div>
+      <div class="bp-line"></div>
+      <div class="bp-step" data-step="4"><span>4</span> Ta'm</div>
+      <div class="bp-line"></div>
+      <div class="bp-step" data-step="5"><span>5</span> Buyurtma</div>
+    </div>
+    <a href="index.html" class="btn-back-home"><i class="fas fa-arrow-left"></i> Orqaga</a>
+  </div>
+</nav>
+
+<!-- ========== BUILDER MAIN ========== -->
+<div class="builder-wrap">
+
+  <!-- LEFT: 3D CAKE PREVIEW -->
+  <div class="preview-panel">
+    <div class="preview-header">
+      <h2>🎂 Sizning Tortingiz</h2>
+      <div class="preview-controls">
+        <button class="prev-ctrl" id="rotateCake" title="Aylantirish"><i class="fas fa-sync-alt"></i></button>
+        <button class="prev-ctrl" id="zoomIn" title="Kattalashtirish"><i class="fas fa-search-plus"></i></button>
+        <button class="prev-ctrl" id="zoomOut" title="Kichraytirish"><i class="fas fa-search-minus"></i></button>
+        <button class="prev-ctrl" id="resetView" title="Qayta o'rnatish"><i class="fas fa-undo"></i></button>
+      </div>
+    </div>
+
+    <!-- 3D CAKE CANVAS -->
+    <div class="cake-stage" id="cakeStage">
+      <div class="cake-scene" id="cakeScene">
+        <div class="cake-3d-builder" id="cakeBuilder">
+          <!-- Qavatlar JS bilan qo'shiladi -->
+        </div>
+        <div class="cake-stand">
+          <div class="stand-top"></div>
+          <div class="stand-stem"></div>
+          <div class="stand-base"></div>
+        </div>
+      </div>
+      <!-- Fon bezaklar -->
+      <div class="stage-star s1">✨</div>
+      <div class="stage-star s2">⭐</div>
+      <div class="stage-star s3">🌟</div>
+      <div class="stage-star s4">✨</div>
+    </div>
+
+    <!-- Cake Summary -->
+    <div class="cake-summary" id="cakeSummary">
+      <div class="summary-row"><i class="fas fa-layer-group"></i><span>Qavatlar:</span><strong id="sumLayers">3 qavat</strong></div>
+      <div class="summary-row"><i class="fas fa-palette"></i><span>Rang:</span><strong id="sumColor">Pushti</strong></div>
+      <div class="summary-row"><i class="fas fa-star"></i><span>Bezak:</span><strong id="sumDecor">Gullar</strong></div>
+      <div class="summary-row"><i class="fas fa-cookie"></i><span>Ta'm:</span><strong id="sumFlavor">Vanil</strong></div>
+      <div class="summary-row"><i class="fas fa-weight"></i><span>Og'irlik:</span><strong id="sumWeight">2 kg</strong></div>
+      <div class="summary-price">
+        <span>Narx:</span>
+        <strong id="sumPrice">120,000 so'm</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: OPTIONS PANEL -->
+  <div class="options-panel" id="optionsPanel">
+
+    <!-- STEP 1: QAVATLAR -->
+    <div class="option-step active" id="step1">
+      <div class="step-title"><span class="step-badge">1</span> Qavatlar Sonini Tanlang</div>
+
+      <div class="tier-options">
+        <div class="tier-card active" data-tiers="1" onclick="selectTiers(1,this)">
+          <div class="tier-preview">
+            <div class="tp-layer t1" style="width:80px;height:30px;bottom:0;left:10px;"></div>
+          </div>
+          <strong>1 Qavat</strong>
+          <span>0.5–1 kg</span>
+          <em>+0 so'm</em>
+        </div>
+        <div class="tier-card active-default" data-tiers="2" onclick="selectTiers(2,this)">
+          <div class="tier-preview">
+            <div class="tp-layer t1" style="width:80px;height:25px;bottom:0;left:10px;"></div>
+            <div class="tp-layer t2" style="width:60px;height:22px;bottom:25px;left:20px;"></div>
+          </div>
+          <strong>2 Qavat</strong>
+          <span>1.5–2 kg</span>
+          <em>+50,000</em>
+        </div>
+        <div class="tier-card" data-tiers="3" onclick="selectTiers(3,this)">
+          <div class="tier-preview">
+            <div class="tp-layer t1" style="width:80px;height:22px;bottom:0;left:10px;"></div>
+            <div class="tp-layer t2" style="width:62px;height:20px;bottom:22px;left:19px;"></div>
+            <div class="tp-layer t3" style="width:44px;height:18px;bottom:42px;left:28px;"></div>
+          </div>
+          <strong>3 Qavat</strong>
+          <span>2.5–3 kg</span>
+          <em>+100,000</em>
+        </div>
+        <div class="tier-card" data-tiers="4" onclick="selectTiers(4,this)">
+          <div class="tier-preview">
+            <div class="tp-layer t1" style="width:80px;height:18px;bottom:0;left:10px;"></div>
+            <div class="tp-layer t2" style="width:64px;height:16px;bottom:18px;left:18px;"></div>
+            <div class="tp-layer t3" style="width:48px;height:15px;bottom:34px;left:26px;"></div>
+            <div class="tp-layer t4" style="width:32px;height:14px;bottom:49px;left:34px;"></div>
+          </div>
+          <strong>4 Qavat</strong>
+          <span>3.5–4 kg</span>
+          <em>+180,000</em>
+        </div>
+      </div>
+
+      <!-- Tort shakli -->
+      <div class="sub-title">Tort Shakli</div>
+      <div class="shape-options">
+        <button class="shape-btn active" data-shape="round" onclick="selectShape('round',this)">🔵 Dumaloq</button>
+        <button class="shape-btn" data-shape="square" onclick="selectShape('square',this)">🟦 Kvadrat</button>
+        <button class="shape-btn" data-shape="heart" onclick="selectShape('heart',this)">❤️ Yurak</button>
+        <button class="shape-btn" data-shape="hex" onclick="selectShape('hex',this)">⬡ Olti burchak</button>
+      </div>
+
+      <button class="btn-next" onclick="goStep(2)">Keyingi: Rang tanlash <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <!-- STEP 2: RANGLAR -->
+    <div class="option-step" id="step2">
+      <div class="step-title"><span class="step-badge">2</span> Tort Rangini Tanlang</div>
+
+      <div class="sub-title">Krem Rangi</div>
+      <div class="color-grid" id="creamColors">
+        <div class="color-swatch active" data-name="Oq Vanil" data-color="#FFF8F0" style="background:#FFF8F0;" onclick="selectCreamColor('#FFF8F0','Oq Vanil',this)" title="Oq Vanil"></div>
+        <div class="color-swatch" data-name="Pushti" data-color="#FFB6C1" style="background:#FFB6C1;" onclick="selectCreamColor('#FFB6C1','Pushti',this)" title="Pushti"></div>
+        <div class="color-swatch" data-name="Lavanda" data-color="#E6CAFE" style="background:#E6CAFE;" onclick="selectCreamColor('#E6CAFE','Lavanda',this)" title="Lavanda"></div>
+        <div class="color-swatch" data-name="Ko'k" data-color="#B3D9FF" style="background:#B3D9FF;" onclick="selectCreamColor('#B3D9FF','Ko\'k',this)" title="Ko'k"></div>
+        <div class="color-swatch" data-name="Yashil" data-color="#B8F0C8" style="background:#B8F0C8;" onclick="selectCreamColor('#B8F0C8','Yashil',this)" title="Yashil"></div>
+        <div class="color-swatch" data-name="Sariq" data-color="#FFF0A0" style="background:#FFF0A0;" onclick="selectCreamColor('#FFF0A0','Sariq',this)" title="Sariq"></div>
+        <div class="color-swatch" data-name="Shaftoli" data-color="#FFDAB9" style="background:#FFDAB9;" onclick="selectCreamColor('#FFDAB9','Shaftoli',this)" title="Shaftoli"></div>
+        <div class="color-swatch" data-name="Qizil" data-color="#FFB3B3" style="background:#FFB3B3;" onclick="selectCreamColor('#FFB3B3','Qizil',this)" title="Qizil"></div>
+        <div class="color-swatch" data-name="To'q jigarrang" data-color="#D2691E" style="background:#D2691E;" onclick="selectCreamColor('#D2691E','Shokolad',this)" title="Shokolad"></div>
+        <div class="color-swatch" data-name="Oltin" data-color="#FFD700" style="background:#FFD700;" onclick="selectCreamColor('#FFD700','Oltin',this)" title="Oltin"></div>
+        <div class="color-swatch" data-name="Kumush" data-color="#C0C0C0" style="background:#C0C0C0;" onclick="selectCreamColor('#C0C0C0','Kumush',this)" title="Kumush"></div>
+        <div class="color-swatch custom-swatch" title="O'z rangingiz">
+          <input type="color" id="customColor" value="#FF69B4" onchange="selectCreamColor(this.value,'Maxsus rang',null)"/>
+          <i class="fas fa-eye-dropper"></i>
+        </div>
+      </div>
+
+      <div class="sub-title">Krem Turi</div>
+      <div class="cream-type-options">
+        <div class="cream-type active" data-ct="smooth" onclick="selectCreamType('smooth','Silliq krem',this)">
+          <div class="ct-preview smooth-prev"></div>
+          <span>Silliq</span>
+        </div>
+        <div class="cream-type" data-ct="rustic" onclick="selectCreamType('rustic','Rustik',this)">
+          <div class="ct-preview rustic-prev"></div>
+          <span>Rustik</span>
+        </div>
+        <div class="cream-type" data-ct="ruffles" onclick="selectCreamType('ruffles','Ruffllar',this)">
+          <div class="ct-preview ruffles-prev"></div>
+          <span>Ruffllar</span>
+        </div>
+        <div class="cream-type" data-ct="naked" onclick="selectCreamType('naked','Naked cake',this)">
+          <div class="ct-preview naked-prev"></div>
+          <span>Naked</span>
+        </div>
+      </div>
+
+      <div class="step-nav">
+        <button class="btn-prev" onclick="goStep(1)"><i class="fas fa-arrow-left"></i> Orqaga</button>
+        <button class="btn-next" onclick="goStep(3)">Keyingi: Bezaklar <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 3: BEZAKLAR -->
+    <div class="option-step" id="step3">
+      <div class="step-title"><span class="step-badge">3</span> Bezaklar Tanlang</div>
+
+      <div class="sub-title">Ustki Bezak</div>
+      <div class="decor-grid">
+        <div class="decor-card active" data-decor="flowers" onclick="selectDecor('flowers','Gullar 🌸',this)">
+          <div class="dc-icon">🌸</div><span>Gullar</span><small>+15,000</small>
+        </div>
+        <div class="decor-card" data-decor="berries" onclick="selectDecor('berries','Mevalar 🍓',this)">
+          <div class="dc-icon">🍓</div><span>Mevalar</span><small>+20,000</small>
+        </div>
+        <div class="decor-card" data-decor="macarons" onclick="selectDecor('macarons','Makaronlar 🔵',this)">
+          <div class="dc-icon">🟣</div><span>Makaronlar</span><small>+25,000</small>
+        </div>
+        <div class="decor-card" data-decor="choco" onclick="selectDecor('choco','Shokolad 🍫',this)">
+          <div class="dc-icon">🍫</div><span>Shokolad</span><small>+18,000</small>
+        </div>
+        <div class="decor-card" data-decor="pearls" onclick="selectDecor('pearls','Marvaridlar ✨',this)">
+          <div class="dc-icon">✨</div><span>Marvaridlar</span><small>+22,000</small>
+        </div>
+        <div class="decor-card" data-decor="fondant" onclick="selectDecor('fondant','Fondant 🎨',this)">
+          <div class="dc-icon">🎨</div><span>Fondant</span><small>+30,000</small>
+        </div>
+        <div class="decor-card" data-decor="sprinkles" onclick="selectDecor('sprinkles','Sprinkles 🌈',this)">
+          <div class="dc-icon">🌈</div><span>Sprinkles</span><small>+10,000</small>
+        </div>
+        <div class="decor-card" data-decor="figures" onclick="selectDecor('figures','Figuralar 🦄',this)">
+          <div class="dc-icon">🦄</div><span>Figuralar</span><small>+40,000</small>
+        </div>
+      </div>
+
+      <div class="sub-title">Shamlar</div>
+      <div class="candles-options">
+        <button class="candle-btn active" data-c="0" onclick="selectCandles(0,this)">Yo'q</button>
+        <button class="candle-btn" data-c="1" onclick="selectCandles(1,this)">1 ta</button>
+        <button class="candle-btn" data-c="3" onclick="selectCandles(3,this)">3 ta</button>
+        <button class="candle-btn" data-c="5" onclick="selectCandles(5,this)">5 ta</button>
+        <button class="candle-btn" data-c="number" onclick="selectCandles('number',this)">Raqam 🔢</button>
+      </div>
+
+      <div class="sub-title">Yozuv (ixtiyoriy)</div>
+      <div class="text-input-wrap">
+        <input type="text" id="cakeText" maxlength="30" placeholder="Masalan: Baxtiyor tug'ilgan kun! 🎉" oninput="updateCakeText(this.value)"/>
+        <span class="char-count"><span id="charNum">0</span>/30</span>
+      </div>
+      <div class="font-options">
+        <button class="font-btn active" data-font="script" onclick="selectFont('script',this)">Script</button>
+        <button class="font-btn" data-font="block" onclick="selectFont('block',this)">Block</button>
+        <button class="font-btn" data-font="elegant" onclick="selectFont('elegant',this)">Elegant</button>
+      </div>
+
+      <div class="step-nav">
+        <button class="btn-prev" onclick="goStep(2)"><i class="fas fa-arrow-left"></i> Orqaga</button>
+        <button class="btn-next" onclick="goStep(4)">Keyingi: Ta'm <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 4: TA'M -->
+    <div class="option-step" id="step4">
+      <div class="step-title"><span class="step-badge">4</span> Ta'm va O'lcham Tanlang</div>
+
+      <div class="sub-title">Tort Ta'mi</div>
+      <div class="flavor-select-grid">
+        <div class="flav-card active" data-flav="vanilla" onclick="selectFlavor('vanilla','Vanil 🍦',this)">
+          <div class="flav-emoji">🍦</div>
+          <strong>Vanil</strong>
+          <span>Klassik ta'm</span>
+        </div>
+        <div class="flav-card" data-flav="chocolate" onclick="selectFlavor('chocolate','Shokolad 🍫',this)">
+          <div class="flav-emoji">🍫</div>
+          <strong>Shokolad</strong>
+          <span>Belgiyalik kakao</span>
+        </div>
+        <div class="flav-card" data-flav="strawberry" onclick="selectFlavor('strawberry','Qulupnay 🍓',this)">
+          <div class="flav-emoji">🍓</div>
+          <strong>Qulupnay</strong>
+          <span>Yangi meva</span>
+        </div>
+        <div class="flav-card" data-flav="lemon" onclick="selectFlavor('lemon','Limon 🍋',this)">
+          <div class="flav-emoji">🍋</div>
+          <strong>Limon</strong>
+          <span>Nordon-shirin</span>
+        </div>
+        <div class="flav-card" data-flav="redvelvet" onclick="selectFlavor('redvelvet','Red Velvet ❤️',this)">
+          <div class="flav-emoji">❤️</div>
+          <strong>Red Velvet</strong>
+          <span>Maxmal texture</span>
+        </div>
+        <div class="flav-card" data-flav="matcha" onclick="selectFlavor('matcha','Matcha 🍵',this)">
+          <div class="flav-emoji">🍵</div>
+          <strong>Matcha</strong>
+          <span>Yapon yashil choy</span>
+        </div>
+        <div class="flav-card" data-flav="caramel" onclick="selectFlavor('caramel','Karamel 🍮',this)">
+          <div class="flav-emoji">🍮</div>
+          <strong>Karamel</strong>
+          <span>Quyilgan karamel</span>
+        </div>
+        <div class="flav-card" data-flav="rose" onclick="selectFlavor('rose','Atirgul 🌹',this)">
+          <div class="flav-emoji">🌹</div>
+          <strong>Atirgul</strong>
+          <span>Gulob aromati</span>
+        </div>
+      </div>
+
+      <div class="sub-title">Og'irlik</div>
+      <div class="weight-options">
+        <button class="weight-btn" data-w="0.5" onclick="selectWeight(0.5,this)">0.5 kg</button>
+        <button class="weight-btn" data-w="1" onclick="selectWeight(1,this)">1 kg</button>
+        <button class="weight-btn active" data-w="2" onclick="selectWeight(2,this)">2 kg</button>
+        <button class="weight-btn" data-w="3" onclick="selectWeight(3,this)">3 kg</button>
+        <button class="weight-btn" data-w="4" onclick="selectWeight(4,this)">4 kg</button>
+        <button class="weight-btn" data-w="5" onclick="selectWeight(5,this)">5 kg</button>
+      </div>
+
+      <!-- Allergiya -->
+      <div class="sub-title">Allergiya Ehtiyojlari</div>
+      <div class="allergy-options">
+        <label class="allergy-check"><input type="checkbox" value="gluten-free"/> Glutensiz</label>
+        <label class="allergy-check"><input type="checkbox" value="sugar-free"/> Qandiz</label>
+        <label class="allergy-check"><input type="checkbox" value="vegan"/> Vegan</label>
+        <label class="allergy-check"><input type="checkbox" value="nut-free"/> Yong'oqsiz</label>
+      </div>
+
+      <div class="step-nav">
+        <button class="btn-prev" onclick="goStep(3)"><i class="fas fa-arrow-left"></i> Orqaga</button>
+        <button class="btn-next" onclick="goStep(5)">Keyingi: Buyurtma <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 5: BUYURTMA -->
+    <div class="option-step" id="step5">
+      <div class="step-title"><span class="step-badge">5</span> Buyurtma Berish</div>
+
+      <div class="order-summary-box" id="orderSummaryBox">
+        <h4>Buyurtma Xulosasi</h4>
+        <div id="orderLines"></div>
+        <div class="order-total-line">
+          <span>Jami:</span>
+          <strong id="orderTotal">120,000 so'm</strong>
+        </div>
+      </div>
+
+      <form class="order-form" id="orderForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ismingiz *</label>
+            <input type="text" id="oName" required placeholder="To'liq ismingiz"/>
+          </div>
+          <div class="form-group">
+            <label>Telefon *</label>
+            <input type="tel" id="oPhone" required placeholder="+998 90 000 00 00"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Yetkazib berish manzili *</label>
+          <input type="text" id="oAddress" required placeholder="Shahar, ko'cha, uy raqami"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Kerakli sana *</label>
+            <input type="date" id="oDate" required/>
+          </div>
+          <div class="form-group">
+            <label>Vaqt *</label>
+            <select id="oTime">
+              <option>09:00 – 11:00</option>
+              <option>11:00 – 13:00</option>
+              <option>13:00 – 15:00</option>
+              <option>15:00 – 17:00</option>
+              <option>17:00 – 19:00</option>
+              <option>19:00 – 21:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Munosabat (ixtiyoriy)</label>
+          <select id="oOccasion">
+            <option value="">Tanlang...</option>
+            <option value="birthday">Tug'ilgan kun 🎂</option>
+            <option value="wedding">To'y 💍</option>
+            <option value="graduation">Bitirish 🎓</option>
+            <option value="anniversary">Yillik tantana</option>
+            <option value="other">Boshqa</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Qo'shimcha izoh</label>
+          <textarea id="oNote" rows="2" placeholder="Maxsus so'rovlar, allergiyalar..."></textarea>
+        </div>
+
+        <div class="sub-title">To'lov Usuli</div>
+        <div class="payment-options">
+          <label class="pay-opt active-pay">
+            <input type="radio" name="payment" value="cash" checked/>
+            <i class="fas fa-money-bill-wave"></i> Naqd pul
+          </label>
+          <label class="pay-opt">
+            <input type="radio" name="payment" value="card"/>
+            <i class="fas fa-credit-card"></i> Karta
+          </label>
+          <label class="pay-opt">
+            <input type="radio" name="payment" value="click"/>
+            <i class="fas fa-mobile-alt"></i> Click/Payme
+          </label>
+        </div>
+
+        <div class="step-nav">
+          <button type="button" class="btn-prev" onclick="goStep(4)"><i class="fas fa-arrow-left"></i> Orqaga</button>
+          <button type="submit" class="btn-order">
+            <i class="fas fa-shopping-cart"></i> Buyurtma Berish
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </div><!-- /options-panel -->
+</div><!-- /builder-wrap -->
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <div class="modal-cake">🎂</div>
+    <div class="modal-confetti" id="confetti"></div>
+    <h2>Buyurtmangiz Qabul Qilindi!</h2>
+    <p>Tez orada siz bilan bog'lanamiz. Tortingiz belgilangan vaqtda eshigingizga yetkaziladi!</p>
+    <div class="modal-order-num">Buyurtma №: <strong id="orderNum"></strong></div>
+    <div class="modal-btns">
+      <a href="index.html" class="btn-modal-home"><i class="fas fa-home"></i> Bosh sahifa</a>
+      <button class="btn-modal-new" onclick="resetBuilder()"><i class="fas fa-plus"></i> Yangi Tort</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/builder.js"></script>
+</body>
+</html>

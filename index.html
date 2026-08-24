@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CakeCraft 3D — Online Tort Dizayn va Buyurtma</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🎂</div>
+      <span>Cake<strong>Craft</strong><em>3D</em></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link active">Bosh sahifa</a></li>
+      <li><a href="#gallery" class="nav-link">Galeriya</a></li>
+      <li><a href="#how" class="nav-link">Qanday ishlaydi</a></li>
+      <li><a href="#flavors" class="nav-link">Ta'mlar</a></li>
+      <li><a href="#contact" class="nav-link">Aloqa</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="builder.html" class="btn-design">
+        <i class="fas fa-magic"></i> Tort Yasash
+      </a>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-award"></i> O'zbekistoning #1 3D Tort Studiyasi</div>
+    <h1 class="hero-title">
+      O'z Tortingizni<br/>
+      <span class="pink-text">3D Da Yarating</span>
+    </h1>
+    <p class="hero-sub">
+      Rang, qavat, bezak va ta'mni o'zingiz tanlang. 
+      Biz uni haqiqiy tortga aylantiramiz va uyingizga yetkazamiz!
+    </p>
+    <div class="hero-btns">
+      <a href="builder.html" class="btn-primary-lg">
+        <i class="fas fa-cube"></i> 3D Tort Yasash
+      </a>
+      <a href="#gallery" class="btn-outline-lg">
+        <i class="fas fa-images"></i> Namunalarni Ko'rish
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hnum" data-target="5200">0</span>+<small>Mamnun mijoz</small></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hnum" data-target="320">0</span>+<small>Dizayn namunasi</small></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hnum" data-target="12">0</span><small>Yil tajriba</small></div>
+    </div>
+  </div>
+
+  <!-- 3D Tort animatsiyasi -->
+  <div class="hero-cake-scene">
+    <div class="cake-3d" id="heroCake">
+      <!-- Tort qavatlari -->
+      <div class="cake-layer layer-bottom">
+        <div class="layer-top"></div>
+        <div class="layer-side"></div>
+        <div class="layer-cream"></div>
+      </div>
+      <div class="cake-layer layer-middle">
+        <div class="layer-top"></div>
+        <div class="layer-side"></div>
+        <div class="layer-cream"></div>
+      </div>
+      <div class="cake-layer layer-top-tier">
+        <div class="layer-top"></div>
+        <div class="layer-side"></div>
+        <div class="layer-cream"></div>
+      </div>
+      <!-- Bezaklar -->
+      <div class="cake-decorations">
+        <div class="deco-cherry cherry-1">🍒</div>
+        <div class="deco-cherry cherry-2">🍓</div>
+        <div class="deco-cherry cherry-3">🌸</div>
+        <div class="candle c1"><div class="flame"></div></div>
+        <div class="candle c2"><div class="flame"></div></div>
+        <div class="candle c3"><div class="flame"></div></div>
+      </div>
+      <!-- Tarelka -->
+      <div class="cake-plate"></div>
+    </div>
+    <!-- Orbit halqalar -->
+    <div class="orbit-1"></div>
+    <div class="orbit-2"></div>
+    <!-- Uchib yuruvchi elementlar -->
+    <div class="float-item fi-1">🎀</div>
+    <div class="float-item fi-2">⭐</div>
+    <div class="float-item fi-3">🌟</div>
+    <div class="float-item fi-4">✨</div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <span>Pastga aylantiring</span>
+    <i class="fas fa-chevron-down bounce"></i>
+  </div>
+</section>
+
+<!-- ========== TICKER ========== -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>🎂 Tug'ilgan kun</span><span>💍 To'y torti</span>
+    <span>🎓 Bitirish torti</span><span>🌸 Bahor bezaklari</span>
+    <span>🍫 Shokoladli</span><span>🍓 Qulupnayli</span>
+    <span>🎨 Individual dizayn</span><span>🚚 Tez yetkazib berish</span>
+    <span>🎂 Tug'ilgan kun</span><span>💍 To'y torti</span>
+    <span>🎓 Bitirish torti</span><span>🌸 Bahor bezaklari</span>
+    <span>🍫 Shokoladli</span><span>🍓 Qulupnayli</span>
+    <span>🎨 Individual dizayn</span><span>🚚 Tez yetkazib berish</span>
+  </div>
+</div>
+
+<!-- ========== HOW IT WORKS ========== -->
+<section class="how-it-works" id="how">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-badge">Jarayon</span>
+      <h2>Qanday Ishlaydi?</h2>
+      <p>4 ta oson qadam bilan orzuingizdagi tortni buyurtma qiling</p>
+    </div>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-emoji">🎨</div>
+        <h3>Dizayn Qiling</h3>
+        <p>3D Builder orqali rang, qavat soni va bezakni o'zingiz tanlang</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-emoji">🍰</div>
+        <h3>Ta'm Tanlang</h3>
+        <p>Shokolad, vanil, qulupnay va boshqa 20+ ta'mdan birini tanlang</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-emoji">💳</div>
+        <h3>Buyurtma Bering</h3>
+        <p>Manzil va sanani kiriting, xavfsiz to'lovni amalga oshiring</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-emoji">🚚</div>
+        <h3>Qabul Qiling</h3>
+        <p>Belgilangan vaqtda eshigingizga yetkazib beramiz</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CAKE CATEGORIES ========== -->
+<section class="categories" id="gallery">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-badge">Kolleksiya</span>
+      <h2>Tort Kategoriyalari</h2>
+      <p>Har qanday munosabat uchun maxsus tortlar</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card cat-wedding">
+        <div class="cat-img">💍</div>
+        <div class="cat-overlay">
+          <h3>To'y Tortlari</h3>
+          <p>Eng muhim kunlar uchun</p>
+          <span class="cat-count">48 dizayn</span>
+          <a href="builder.html?cat=wedding" class="cat-btn">Tanlash</a>
+        </div>
+      </div>
+      <div class="cat-card cat-birthday">
+        <div class="cat-img">🎂</div>
+        <div class="cat-overlay">
+          <h3>Tug'ilgan Kun</h3>
+          <p>Quvonch va shodlik uchun</p>
+          <span class="cat-count">72 dizayn</span>
+          <a href="builder.html?cat=birthday" class="cat-btn">Tanlash</a>
+        </div>
+      </div>
+      <div class="cat-card cat-kids">
+        <div class="cat-img">🦄</div>
+        <div class="cat-overlay">
+          <h3>Bolalar Tortlari</h3>
+          <p>Ertak va multfilm qahramon</p>
+          <span class="cat-count">56 dizayn</span>
+          <a href="builder.html?cat=kids" class="cat-btn">Tanlash</a>
+        </div>
+      </div>
+      <div class="cat-card cat-graduation">
+        <div class="cat-img">🎓</div>
+        <div class="cat-overlay">
+          <h3>Bitirish Torti</h3>
+          <p>Muvaffaqiyatni nishonlang</p>
+          <span class="cat-count">34 dizayn</span>
+          <a href="builder.html?cat=graduation" class="cat-btn">Tanlash</a>
+        </div>
+      </div>
+      <div class="cat-card cat-custom">
+        <div class="cat-img">✏️</div>
+        <div class="cat-overlay">
+          <h3>Individual Dizayn</h3>
+          <p>To'liq o'zingiz yarating</p>
+          <span class="cat-count">Cheksiz</span>
+          <a href="builder.html" class="cat-btn">Yaratish</a>
+        </div>
+      </div>
+      <div class="cat-card cat-corporate">
+        <div class="cat-img">🏢</div>
+        <div class="cat-overlay">
+          <h3>Korporativ</h3>
+          <p>Kompaniya logotipi bilan</p>
+          <span class="cat-count">22 dizayn</span>
+          <a href="builder.html?cat=corporate" class="cat-btn">Tanlash</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FLAVORS ========== -->
+<section class="flavors" id="flavors">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-badge">Ta'mlar</span>
+      <h2>20+ Mazali Ta'm</h2>
+      <p>Eng sifatli ingredientlardan tayyorlangan</p>
+    </div>
+    <div class="flavors-grid">
+      <div class="flavor-card" style="--fc:#8B4513">
+        <div class="flavor-icon">🍫</div>
+        <h4>Shokolad</h4>
+        <p>Belgiyalik qora shokolad</p>
+      </div>
+      <div class="flavor-card" style="--fc:#FFF8DC">
+        <div class="flavor-icon">🍦</div>
+        <h4>Vanil</h4>
+        <p>Madagaskar vanili bilan</p>
+      </div>
+      <div class="flavor-card" style="--fc:#FF6B6B">
+        <div class="flavor-icon">🍓</div>
+        <h4>Qulupnay</h4>
+        <p>Yangi qulupnay puresi</p>
+      </div>
+      <div class="flavor-card" style="--fc:#FFD700">
+        <div class="flavor-icon">🍋</div>
+        <h4>Limon</h4>
+        <p>Yangi limon kremi</p>
+      </div>
+      <div class="flavor-card" style="--fc:#FF69B4">
+        <div class="flavor-icon">🌹</div>
+        <h4>Atirgul</h4>
+        <p>Atirgul suvi aromati</p>
+      </div>
+      <div class="flavor-card" style="--fc:#98FB98">
+        <div class="flavor-icon">🍵</div>
+        <h4>Matcha</h4>
+        <p>Yapon yashil choy</p>
+      </div>
+      <div class="flavor-card" style="--fc:#DDA0DD">
+        <div class="flavor-icon">🫐</div>
+        <h4>Ko'k uzum</h4>
+        <p>Yangi blueberry</p>
+      </div>
+      <div class="flavor-card" style="--fc:#FFDAB9">
+        <div class="flavor-icon">🍑</div>
+        <h4>Shaftoli</h4>
+        <p>Shirin shaftoli murabbosi</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GALLERY SHOWCASE ========== -->
+<section class="showcase">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-badge">Namunalar</span>
+      <h2>Bizning Ishlarimiz</h2>
+      <p>Real mijozlar uchun yaratilgan tortlardan namunalar</p>
+    </div>
+    <div class="showcase-grid" id="showcaseGrid"></div>
+  </div>
+</section>
+
+<!-- ========== CTA BANNER ========== -->
+<section class="cta-banner">
+  <div class="cta-bg-cake">🎂</div>
+  <div class="container">
+    <div class="cta-content">
+      <h2>Orzuingizdagi Tortni Hozir Yarating!</h2>
+      <p>3D builder bilan o'zingiz dizayn qiling — biz esa uni haqiqiy tortga aylantiramiz</p>
+      <a href="builder.html" class="btn-cta">
+        <i class="fas fa-magic"></i> 3D Tort Yasashni Boshlash
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== REVIEWS ========== -->
+<section class="reviews">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-badge">Fikrlar</span>
+      <h2>Mijozlar Nimalar Deydi?</h2>
+    </div>
+    <div class="reviews-slider">
+      <div class="review-card active">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p>"3D Builder orqali to'y tortimni o'zim dizayn qildim. Natija kutganimdan ham chiroyli bo'ldi! Hammaga tavsiya qilaman."</p>
+        <div class="reviewer"><div class="rev-ava pink">M</div><div><strong>Malika Yusupova</strong><span>To'y torti, Toshkent</span></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p>"O'g'limning tug'ilgan kuniga dinosaur tort buyurtma berdim. Bola quvonchidan yig'lab yubordi! Ajoyib xizmat!"</p>
+        <div class="reviewer"><div class="rev-ava blue">A</div><div><strong>Aziza Rahimova</strong><span>Bolalar torti, Samarqand</span></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p>"Kompaniyamizning 10 yilligi uchun korporativ tort buyurtma qildik. Logo juda aniq chiqdi. Rahmat!"</p>
+        <div class="reviewer"><div class="rev-ava green">J</div><div><strong>Jasur Mirzayev</strong><span>Korporativ tort, Namangan</span></div></div>
+      </div>
+    </div>
+    <div class="rev-dots">
+      <span class="rev-dot active" data-i="0"></span>
+      <span class="rev-dot" data-i="1"></span>
+      <span class="rev-dot" data-i="2"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <span class="sec-badge">Bog'lanish</span>
+        <h2>Biz Bilan Aloqa</h2>
+        <p>Savollaringiz bormi? Bizga yozing yoki qo'ng'iroq qiling!</p>
+        <div class="contact-items">
+          <div class="ci"><i class="fas fa-phone"></i><div><strong>Telefon</strong><span>+998 90 123 45 67</span></div></div>
+          <div class="ci"><i class="fas fa-envelope"></i><div><strong>Email</strong><span>hello@cakecraft3d.uz</span></div></div>
+          <div class="ci"><i class="fas fa-map-marker-alt"></i><div><strong>Manzil</strong><span>Toshkent, Chilonzor t., 5-uy</span></div></div>
+          <div class="ci"><i class="fas fa-clock"></i><div><strong>Ish vaqti</strong><span>Du-Sha: 09:00–21:00</span></div></div>
+        </div>
+        <div class="social-row">
+          <a href="#" class="soc-btn"><i class="fab fa-telegram"></i></a>
+          <a href="#" class="soc-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="soc-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <h3>Xabar Yuboring</h3>
+        <input type="text" placeholder="Ismingiz" required/>
+        <input type="tel" placeholder="Telefon raqamingiz" required/>
+        <input type="text" placeholder="Tort turi (to'y, tug'ilgan kun...)" />
+        <textarea placeholder="Izoh yoki savolingiz..." rows="4"></textarea>
+        <button type="submit" class="btn-send"><i class="fas fa-paper-plane"></i> Yuborish</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo"><div class="logo-icon">🎂</div><span>Cake<strong>Craft</strong><em>3D</em></span></div>
+        <p>O'zbekistonda 3D tort dizayn va buyurtma berish platformasi. 2014-yildan beri xizmatdamiz.</p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Sahifalar</h4>
+        <ul>
+          <li><a href="index.html">Bosh sahifa</a></li>
+          <li><a href="builder.html">Tort Yasash</a></li>
+          <li><a href="#gallery">Galeriya</a></li>
+          <li><a href="#flavors">Ta'mlar</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Xizmatlar</h4>
+        <ul>
+          <li><a href="#">To'y tortlari</a></li>
+          <li><a href="#">Tug'ilgan kun</a></li>
+          <li><a href="#">Korporativ</a></li>
+          <li><a href="#">Bolalar tortlari</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Aloqa</h4>
+        <ul>
+          <li><a href="#">+998 90 123 45 67</a></li>
+          <li><a href="#">hello@cakecraft3d.uz</a></li>
+          <li><a href="#">Toshkent, Chilonzor</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 CakeCraft 3D. Barcha huquqlar himoyalangan 🇺🇿</p>
+      <p>Muhabbat va shirinlik bilan tayyorlangan 🎂</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
